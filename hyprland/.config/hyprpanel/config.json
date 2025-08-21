@@ -477,5 +477,7 @@
   "menus.dashboard.stats.enable_gpu": true,
   "theme.font.name": "JetBrainsMono Nerd Font Propo",
   "theme.font.label": "JetBrainsMono Nerd Font Propo",
-  "bar.launcher.autoDetectIcon": true
+  "bar.launcher.autoDetectIcon": true,
+  "theme.bar.buttons.modules.updates.enableBorder": false,
+  "bar.clock.rightClick": "thunderbird -calendar"
 }

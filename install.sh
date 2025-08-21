@@ -1,49 +1,57 @@
 echo "Preparing to install Fedora from a minimal install"
 
 echo "Installing Fedora groups"
-sudo dnf group install admin-tools base-graphical dial-up fonts hardware-support multimedia networkmanager-submodules printing standard
+sudo dnf group install admin-tools base-graphical dial-up fonts hardware-support multimedia networkmanager-submodules printing standard -y
 
-echo "Installing Hyprland Packages for a SwayVM group like expirience"
-sudo dnf copr enable tofik/nwg-shell
-sudo dnf copr enable solopasha/hyprland
+echo "Installing Hyprland Packages"
+sudo dnf copr enable tofik/nwg-shell -y
+sudo dnf copr enable solopasha/hyprland -y
 
-sudo dnf install hyprland hyprpaper hypridle hyprlock rofi-wayland grim slurp wlsunset xdg-desktop-portal-wlr xorg-x11-server-Xwayland nwg-look hyprpanel hyprsunset
+sudo dnf install hyprland hyprpaper hypridle hyprlock rofi-wayland grim slurp wlsunset xdg-desktop-portal-wlr xorg-x11-server-Xwayland nwg-look hyprpanel hyprsunset wl-clipboard -y
 
-sudo dnf install pip
+sudo dnf install pip -y
 pip install pywal gpustat
 
-echo "Installing SwayVM group addapted"
-sudo dnf install nautilus blueman nmtui bolt fprintd-pam gnome-keyring-pam gnome-themes-extra gvfs gvfs-smb imv kanshi lxqt-policykit mpv pavucontrol pinentry-gnome3 playerctl pulseaudio-utils system-config-printer wev wl-clipboard xarchiver xdg-desktop-portal-gtk glib2-devel
+echo "Installing Essencials" 
+sudo dnf install nautilus blueman nmtui bolt fprintd-pam gnome-keyring-pam gnome-themes-extra gvfs gvfs-smb imv kanshi lxqt-policykit mpv pavucontrol pinentry-gnome3 playerctl pulseaudio-utils system-config-printer wev xarchiver xdg-desktop-portal-gtk glib2-devel openvpn -y
 
-sudo dnf install gdm --setopt=install_weak_deps=False
+sudo dnf install gdm --setopt=install_weak_deps=False -y
 
 echo "Install Ghostty and Starship"
-sudo dnf copr enable pgdev/ghostty
-sudo dnf copr enable atim/starship
-sudo dnf install ghostty starship
+sudo dnf copr enable pgdev/ghostty -y
+sudo dnf copr enable atim/starship -y
+sudo dnf install ghostty starship stow qalc fzf -y
 
-sudo dnf remove kitty nwg-panel wofi
-sudo dnf install wlr-randr
+sudo dnf remove kitty nwg-panel wofi -y
+sudo dnf install wlr-randr -y
 
 echo "Install Tools"
-sudo dnf install https://download1.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm
-sudo rpm --import https://packages.microsoft.com/keys/microsoft.asc
+sudo dnf install https://download1.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm -y
 
-sudo dnf install qalc fzf vlc inkscape flatpak okular libreoffice shotwell gimp stow cabextract xorg-x11-font-utils neovim zathura-pdf-mupdf gnome-system-monitor gnome-calendar
-sudo dnf install texlive-scheme-full --setopt=install_weak_deps=False
-
-sudo rpm -i https://downloads.sourceforge.net/project/mscorefonts2/rpms/msttcore-fonts-installer-2.6-1.noarch.rpm
-
-echo "Install social"
-sudo dnf install thunderbird discord
-
+sudo dnf install vlc flatpak cabextract gnome-system-monitor -y
 flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+
+# Writing related
+sudo dnf install neovim zathura-pdf-mupdf xorg-x11-font-utils libreoffice-impress libreoffice-calc libreoffice-writer okular -y
+sudo dnf install texlive-scheme-full --setopt=install_weak_deps=False -y
+sudo rpm -i https://downloads.sourceforge.net/project/mscorefonts2/rpms/msttcore-fonts-installer-2.6-1.noarch.rpm -y
+
+# Photo and Image related
+sudo dnf install shotwell gimp rawtherapee inkscape -y
+
+echo "Install Gaming"
+sudo dnf install steam lutris
+flatpak install flathub com.heroicgameslauncher.hgl
+
+echo "Install Others"
+sudo dnf install thunderbird discord -y
+
 flatpak install flathub app.zen_browser.zen
 flatpak install flathub com.spotify.Client
 flatpak install flathub app.grayjay.Grayjay
 
 wget -c https://proton.me/download/PassDesktop/linux/x64/ProtonPass.rpm
-sudo dnf install ./ProtonPass.rpm
+sudo dnf install ./ProtonPass.rpm -y
 rm ProtonPass.rpm
 
 echo "Setup config files"
@@ -57,6 +65,7 @@ sudo cp ~/.gdm-themes/theme/gnome-shell-theme.gresource /usr/share/gnome-shell
 systemctl enable gdm.service
 systemctl set-default graphical.target
 
+echo "Setup .bashrc"
 echo "" >> ~/.bashrc
 echo "# Starship" >> ~/.bashrc
 echo 'eval "$(starship init bash)"' >> ~/.bashrc
