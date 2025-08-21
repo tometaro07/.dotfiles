@@ -30,11 +30,17 @@ sudo dnf install https://download1.rpmfusion.org/nonfree/fedora/rpmfusion-nonfre
 sudo rpm --import https://packages.microsoft.com/keys/microsoft.asc
 
 sudo dnf install qalc fzf vlc inkscape flatpak okular libreoffice shotwell gimp stow cabextract xorg-x11-font-utils neovim zathura-pdf-mupdf gnome-system-monitor gnome-calendar
+sudo dnf install texlive-scheme-full --setopt=install_weak_deps=False
 
 sudo rpm -i https://downloads.sourceforge.net/project/mscorefonts2/rpms/msttcore-fonts-installer-2.6-1.noarch.rpm
 
 echo "Install social"
 sudo dnf install thunderbird discord
+
+flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+flatpak install flathub app.zen_browser.zen
+flatpak install flathub com.spotify.Client
+flatpak install flathub app.grayjay.Grayjay
 
 wget -c https://proton.me/download/PassDesktop/linux/x64/ProtonPass.rpm
 sudo dnf install ./ProtonPass.rpm
@@ -77,5 +83,7 @@ sudo systemctl enable nvidia-{suspend,resume,hibernate}
 # Optional: tweak "nvidia options NVreg_TemporaryFilePath=/var/tmp" from /etc/modprobe.d/nvidia.conf as needed if you have issue with /tmp as tmpfs with nvidia suspend )
 
 sudo dnf install nvidia-vaapi-driver libva-utils vdpauinfo
+
+sudo dracut -f
 
 sudo reboot

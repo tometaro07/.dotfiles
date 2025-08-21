@@ -68,7 +68,7 @@
   "wallpaper.enable": true,
   "notifications.position": "top right",
   "theme.bar.menus.menu.notifications.pager.show": true,
-  "bar.launcher.icon": "",
+  "bar.launcher.icon": "󰣇",
   "bar.workspaces.showWsIcons": false,
   "theme.matugen_settings.mode": "dark",
   "theme.matugen_settings.scheme_type": "tonal-spot",
@@ -465,14 +465,17 @@
   "notifications.ignore": [
     "Spotify"
   ],
-  "menus.dashboard.shortcuts.left.shortcut1.command": "firefox",
+  "menus.dashboard.shortcuts.left.shortcut1.command": "flatpak run app.zen_browser.zen",
   "menus.dashboard.shortcuts.left.shortcut1.icon": "󰈹",
-  "menus.dashboard.shortcuts.left.shortcut1.tooltip": "Firefox",
+  "menus.dashboard.shortcuts.left.shortcut1.tooltip": "Zen Browser",
   "theme.bar.buttons.systray.enableBorder": false,
   "menus.dashboard.stats.enabled": true,
   "theme.bar.buttons.modules.ram.enableBorder": false,
   "theme.matugen_settings.contrast": 0,
   "bar.workspaces.ignored": "-98",
   "bar.workspaces.show_numbered": false,
-  "menus.dashboard.stats.enable_gpu": true
+  "menus.dashboard.stats.enable_gpu": true,
+  "theme.font.name": "JetBrainsMono Nerd Font Propo",
+  "theme.font.label": "JetBrainsMono Nerd Font Propo",
+  "bar.launcher.autoDetectIcon": true
 }
