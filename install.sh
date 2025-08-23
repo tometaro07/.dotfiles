@@ -22,7 +22,7 @@ sudo dnf copr enable pgdev/ghostty -y
 sudo dnf copr enable atim/starship -y
 sudo dnf install ghostty starship stow qalc fzf -y
 
-sudo dnf remove kitty nwg-panel wofi -y
+sudo dnf remove kitty nwg-panel wofi btop -y
 sudo dnf install wlr-randr -y
 
 echo "Install Tools"
@@ -40,8 +40,11 @@ sudo rpm -i https://downloads.sourceforge.net/project/mscorefonts2/rpms/msttcore
 sudo dnf install shotwell gimp rawtherapee inkscape -y
 
 echo "Install Gaming"
-sudo dnf install steam lutris
+sudo dnf install steam lutris dkms joystick antimicrox
 flatpak install flathub com.heroicgameslauncher.hgl
+
+sudo git clone https://github.com/paroj/xpad.git /usr/src/xpad-0.4
+sudo dkms install -m xpad -v 0.4
 
 echo "Install Others"
 sudo dnf install thunderbird discord -y
