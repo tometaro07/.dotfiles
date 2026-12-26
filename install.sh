@@ -60,6 +60,7 @@ stow hyprland/
 stow terminal/
 stow tools/
 
+touch before_setup.txt
 echo "Setup Noctalia-greeter"
 sudo mv /etc/greetd/config.toml /etc/greetd/config.toml.backup
 sudo touch /etc/greetd/config.toml
@@ -71,6 +72,7 @@ echo "[default_session]" | sudo tee -a /etc/greetd/config.toml
 echo 'command = "/usr/bin/noctalia-greeter-session"' | sudo tee -a /etc/greetd/config.toml
 echo 'user = "tometaro"' | sudo tee -a /etc/greetd/config.toml
 
+touch before_hyprpolkit.txt
 systemctl --user enable hyprpolkitagent
 
 sudo touch /etc/tmpfiles.d/noctalia-greeter.conf
@@ -83,7 +85,9 @@ sudo systemctl enable --now greetd
 
 sudo cp ./greetd/greeter.toml /var/lib/noctalia-greeter/greeter.toml
 
-# sudo systemctl set-default graphical.target
+
+touch before_graphical.txt
+sudo systemctl set-default graphical.target
 
 echo "Setup .bashrc"
 echo "" >> ~/.bashrc
