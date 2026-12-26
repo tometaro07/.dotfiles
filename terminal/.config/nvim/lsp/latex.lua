@@ -12,7 +12,9 @@ lsp.config("ltex_plus", {
 lsp.config("texlab", {
     settings = {
         texlab = {
-            build = { onSave = true },
+            build = {
+                onSave = true,
+            },
             chktex = {
                 onOpenAndSave = true,
                 onEdit = false,

@@ -1,11 +1,11 @@
-theme = Espresso
 #afterglow, arcoiris, tokyonight_night, Obsidian, GitHub Dark, Espresso
-#hello
-background-opacity = 0.9
+
+background-opacity = 0.7
 background-blur = 40
 copy-on-select = true
 split-divider-color = 999999
 unfocused-split-fill = 000000
+font-feature = -calt, -liga, -dlig
 
 # Unbind Keys
 keybind = ctrl+alt+up=unbind
@@ -20,11 +20,12 @@ keybind = ctrl+shift+t=unbind
 keybind = ctrl+shift+comma=unbind
 
 # Key-binds
-keybind = alt+ctrl+right=new_split:right
-keybind = alt+ctrl+down=new_split:down
-keybind = alt+ctrl+left=new_split:left
-keybind = alt+ctrl+up=new_split:up
+keybind = alt+shift+right=new_split:right
+keybind = alt+shift+down=new_split:down
+keybind = alt+shift+left=new_split:left
+keybind = alt+shift+up=new_split:up
 keybind = alt+shift+q=close_surface
+keybind = alt+f=toggle_split_zoom
 
 keybind = alt+up=goto_split:up
 keybind = alt+down=goto_split:down
@@ -35,3 +36,4 @@ keybind = ctrl+up=scroll_page_lines:-1
 keybind = ctrl+down=scroll_page_lines:1
 
 keybind = ctrl+shift+semicolon=reload_config
+theme = noctalia

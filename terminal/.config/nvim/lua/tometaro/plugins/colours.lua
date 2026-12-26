@@ -1,0 +1,17 @@
+local vim = vim
+local pack = vim.pack
+local gh = 'https://github.com/'
+
+pack.add({
+    { src = gh .. 'rose-pine/neovim' },
+})
+
+function ColourMyPencils(colour)
+    colour = colour or "rose-pine-moon"
+    vim.cmd.colorscheme(colour)
+
+    vim.api.nvim_set_hl(0, "Normal", { bg = "none" })
+    vim.api.nvim_set_hl(0, "NormalFloat", { bg = "none" })
+end
+
+ColourMyPencils()

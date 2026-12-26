@@ -1,16 +1,16 @@
 echo "Preparing to install Fedora from a minimal install"
 
 echo "Installing Fedora groups"
-sudo dnf group install admin-tools base-graphical dial-up fonts hardware-support multimedia networkmanager-submodules printing standard -y
+sudo dnf group install admin-tools base-graphical dial-up fonts hardware-support multimedia networkmanager-submodules printing standard development-tools -y
 
 echo "Installing Hyprland Packages"
 sudo dnf copr enable tofik/nwg-shell -y
-sudo dnf copr enable solopasha/hyprland -y
+sudo dnf copr enable lionheartp/Hyprland -y
 
-sudo dnf install hyprland hyprpaper hypridle hyprlock rofi-wayland grim slurp wlsunset xdg-desktop-portal-wlr xorg-x11-server-Xwayland nwg-look hyprpanel hyprsunset wl-clipboard -y
+sudo dnf install hyprland hyprpaper hypridle hyprlock hyprpolkitagent grim slurp wlsunset xdg-desktop-portal-wlr xorg-x11-server-Xwayland nwg-look hyprsunset wl-clipboard socat noctalia noctalia-greeter -y
 
-sudo dnf install pip -y
-pip install pywal gpustat
+sudo dnf install pip python-devel portaudio-devel libsndfile-devel gtk3-devel gcc-c++ -y
+pip uv
 
 echo "Installing Essencials" 
 sudo dnf install nautilus blueman nmtui bolt fprintd-pam gnome-keyring-pam gnome-themes-extra gvfs gvfs-smb imv kanshi lxqt-policykit mpv pavucontrol pinentry-gnome3 playerctl pulseaudio-utils system-config-printer wev xarchiver xdg-desktop-portal-gtk glib2-devel openvpn -y
@@ -18,17 +18,18 @@ sudo dnf install nautilus blueman nmtui bolt fprintd-pam gnome-keyring-pam gnome
 sudo dnf install gdm --setopt=install_weak_deps=False -y
 
 echo "Install Ghostty and Starship"
-sudo dnf copr enable pgdev/ghostty -y
+# sudo dnf copr enable scottames/ghostty -y
 sudo dnf copr enable atim/starship -y
-sudo dnf install ghostty starship stow qalc fzf -y
+# sudo dnf install ghostty
+sudo dnf install starship stow qalc fzf -y
 
-sudo dnf remove kitty nwg-panel wofi btop -y
+sudo dnf remove nwg-panel wofi btop -y
 sudo dnf install wlr-randr -y
 
 echo "Install Tools"
 sudo dnf install https://download1.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm -y
 
-sudo dnf install vlc flatpak cabextract gnome-system-monitor -y
+sudo dnf install vlc flatpak cabextract htop -y
 flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
 
 # Writing related
@@ -41,7 +42,6 @@ sudo dnf install shotwell gimp rawtherapee inkscape -y
 
 echo "Install Gaming"
 sudo dnf install steam lutris dkms joystick antimicrox
-flatpak install flathub com.heroicgameslauncher.hgl
 
 sudo git clone https://github.com/paroj/xpad.git /usr/src/xpad-0.4
 sudo dkms install -m xpad -v 0.4
@@ -61,11 +61,21 @@ echo "Setup config files"
 stow hyprland/
 stow terminal/
 
-echo "Setup GDM"
-sudo cp /usr/share/gnome-shell/gnome-shell-theme.gresource /usr/share/gnome-shell/gnome-shell-theme-original.gresource
-sudo cp ~/.gdm-themes/theme/gnome-shell-theme.gresource /usr/share/gnome-shell
+echo "Setup Noctalia-greeter"
+sudo touch /etc/greetd/config.toml
+echo "" >> /etc/greetd/config.toml
+echo "[default_session]" >> /etc/greetd/config.toml
+echo 'command = "/usr/bin/noctalia-greeter-session"' >> /etc/greetd/config.toml
 
-systemctl enable gdm.service
+systemctl --user enable hyprpolkitagent
+
+sudo systemd-tmpfiles --create noctalia-greeter.conf
+sudo noctalia-greeter-apply-appearance --setup-system
+sudo env noctalia-greeter-apply-appearance --setup-system
+sudo systemctl enable --now greetd
+
+sudo cp ./greetd/greeter.toml /var/lib/noctalia-greeter/greeter.toml
+
 systemctl set-default graphical.target
 
 echo "Setup .bashrc"
@@ -84,18 +94,21 @@ echo "export FZF_COMPLETION_PATH_OPTS='--walker file,dir,follow,hidden'" >> ~/.b
 echo "export FZF_COMPLETION_DIR_OPTS='--walker dir,follow,hidden'" >> ~/.bashrc
 
 echo "Install Nvidia Drivers"
-sudo dnf install https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm
+if [[ $(lspci -k | grep -EA3 'VGA|3D|Display' | grep 'NVIDIA') ]]; then
 
-sudo dnf update -y # and reboot if you are not on the latest kernel
-sudo dnf install akmod-nvidia # rhel/centos users can use kmod-nvidia instead
-sudo dnf install xorg-x11-drv-nvidia-cuda #optional for cuda/nvdec/nvenc support
+    sudo dnf install https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm
 
-sudo dnf install xorg-x11-drv-nvidia-power
-sudo systemctl enable nvidia-{suspend,resume,hibernate}
+    sudo dnf update -y # and reboot if you are not on the latest kernel
+    sudo dnf install akmod-nvidia # rhel/centos users can use kmod-nvidia instead
+    sudo dnf install xorg-x11-drv-nvidia-cuda #optional for cuda/nvdec/nvenc support
+
+    sudo dnf install xorg-x11-drv-nvidia-power
+    sudo systemctl enable nvidia-{suspend,resume,hibernate}
 # Optional: tweak "nvidia options NVreg_TemporaryFilePath=/var/tmp" from /etc/modprobe.d/nvidia.conf as needed if you have issue with /tmp as tmpfs with nvidia suspend )
 
-sudo dnf install nvidia-vaapi-driver libva-utils vdpauinfo
+    sudo dnf install nvidia-vaapi-driver libva-utils vdpauinfo
 
-sudo dracut -f
+    sudo dracut -f
+fi
 
 sudo reboot

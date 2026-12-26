@@ -1,0 +1,32 @@
+extends: dark
+default:
+  colors:
+    foreground: "e8e8e8"
+    background: "121212"
+slide_title:
+  colors:
+    foreground: "ffd166"
+headings:
+  h1:
+    colors:
+      foreground: "ffd166"
+  h2:
+    colors:
+      foreground: "4fc3f7"
+  h3:
+    colors:
+      foreground: "81c784"
+code:
+  colors:
+    background: "2a2a2a"
+
+intro_slide:
+  title:
+    colors:
+      foreground: "ffd166"
+  subtitle:
+    colors:
+      foreground: "4fc3f7"
+  author:
+    colors:
+      foreground: "81c784"
