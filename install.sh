@@ -10,7 +10,7 @@ sudo dnf copr enable lionheartp/Hyprland -y
 sudo dnf install hyprland hyprpaper hypridle hyprlock hyprpolkitagent grim slurp wlsunset xdg-desktop-portal-wlr xorg-x11-server-Xwayland nwg-look hyprsunset wl-clipboard socat noctalia noctalia-greeter -y
 
 sudo dnf install pip python-devel portaudio-devel libsndfile-devel gtk3-devel gcc-c++ -y
-pip uv
+pip install uv
 
 echo "Installing Essencials" 
 sudo dnf install nautilus blueman nmtui bolt fprintd-pam gnome-keyring-pam gnome-themes-extra gvfs gvfs-smb imv kanshi lxqt-policykit mpv pavucontrol pinentry-gnome3 playerctl pulseaudio-utils system-config-printer wev xarchiver xdg-desktop-portal-gtk glib2-devel openvpn -y
@@ -19,7 +19,7 @@ echo "Install Ghostty and Starship"
 # sudo dnf copr enable scottames/ghostty -y
 sudo dnf copr enable atim/starship -y
 # sudo dnf install ghostty
-sudo dnf install starship stow qalc fzf -y
+sudo dnf install starship stow wget qalc fzf -y
 
 sudo dnf remove nwg-panel wofi btop -y
 sudo dnf install wlr-randr -y
@@ -61,10 +61,15 @@ stow terminal/
 stow tools/
 
 echo "Setup Noctalia-greeter"
+sudo mv /etc/greetd/config.toml /etc/greetd/config.toml.backup
 sudo touch /etc/greetd/config.toml
-echo "" >> /etc/greetd/config.toml
-echo "[default_session]" >> /etc/greetd/config.toml
-echo 'command = "/usr/bin/noctalia-greeter-session"' >> /etc/greetd/config.toml
+
+echo "[terminal]" | sudo tee -a /etc/greetd/config.toml
+echo "[vt = 1]" | sudo tee -a /etc/greetd/config.toml
+echo "" | sudo tee -a /etc/greetd/config.toml
+echo "[default_session]" | sudo tee -a /etc/greetd/config.toml
+echo 'command = "/usr/bin/noctalia-greeter-session"' | sudo tee -a /etc/greetd/config.toml
+echo 'user = "tometaro"' | sudo tee -a /etc/greetd/config.toml
 
 systemctl --user enable hyprpolkitagent
 
