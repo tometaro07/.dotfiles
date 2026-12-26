@@ -32,7 +32,7 @@ flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flat
 
 # Writing related
 sudo dnf install neovim zathura-pdf-mupdf xorg-x11-font-utils libreoffice-impress libreoffice-calc libreoffice-writer okular -y
-sudo dnf install texlive-scheme-full --setopt=install_weak_deps=False -y
+sudo dnf install texlive-scheme-full --setopt=install_weak_deps=False
 sudo rpm -i https://downloads.sourceforge.net/project/mscorefonts2/rpms/msttcore-fonts-installer-2.6-1.noarch.rpm -y
 
 # Photo and Image related
