@@ -71,7 +71,7 @@ echo "[default_session]" | sudo tee -a /etc/greetd/config.toml
 echo 'command = "/usr/bin/noctalia-greeter-session"' | sudo tee -a /etc/greetd/config.toml
 echo 'user = "tometaro"' | sudo tee -a /etc/greetd/config.toml
 
-sudo systemctl --user enable hyprpolkitagent
+systemctl --user enable hyprpolkitagent
 
 sudo touch /etc/tmpfiles.d/noctalia-greeter.conf
 echo 'd /var/lib/noctalia-greeter 0750 tometaro tometaro -' | sudo tee -a /etc/tmpfiles.d/noctalia-greeter.conf
@@ -83,7 +83,7 @@ sudo systemctl enable --now greetd
 
 sudo cp ./greetd/greeter.toml /var/lib/noctalia-greeter/greeter.toml
 
-sudo systemctl set-default graphical.target
+# sudo systemctl set-default graphical.target
 
 echo "Setup .bashrc"
 echo "" >> ~/.bashrc
