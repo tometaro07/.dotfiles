@@ -73,6 +73,9 @@ echo 'user = "tometaro"' | sudo tee -a /etc/greetd/config.toml
 
 sudo systemctl --user enable hyprpolkitagent
 
+sudo touch /etc/tmpfiles.d/noctalia-greeter.conf
+echo 'd /var/lib/noctalia-greeter 0750 tometaro tometaro -' | sudo tee -a /etc/tmpfiles.d/noctalia-greeter.conf
+
 sudo systemd-tmpfiles --create noctalia-greeter.conf
 sudo noctalia-greeter-apply-appearance --setup-system
 sudo env noctalia-greeter-apply-appearance --setup-system
