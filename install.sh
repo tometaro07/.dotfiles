@@ -13,7 +13,7 @@ sudo dnf install pip python-devel portaudio-devel libsndfile-devel gtk3-devel gc
 pip install uv
 
 echo "Installing Essencials" 
-sudo dnf install nautilus blueman nmtui bolt fprintd-pam gnome-keyring-pam gnome-themes-extra gvfs gvfs-smb imv kanshi lxqt-policykit mpv pavucontrol pinentry-gnome3 playerctl pulseaudio-utils system-config-printer wev xarchiver xdg-desktop-portal-gtk glib2-devel openvpn -y
+sudo dnf install nautilus blueman nmtui bolt fprintd-pam gnome-keyring-pam gvfs gvfs-smb imv kanshi lxqt-policykit mpv pavucontrol pinentry-gnome3 playerctl pulseaudio-utils system-config-printer wev xarchiver xdg-desktop-portal-gtk glib2-devel openvpn -y
 
 echo "Install Ghostty and Starship"
 # sudo dnf copr enable scottames/ghostty -y
@@ -71,7 +71,7 @@ echo "[default_session]" | sudo tee -a /etc/greetd/config.toml
 echo 'command = "/usr/bin/noctalia-greeter-session"' | sudo tee -a /etc/greetd/config.toml
 echo 'user = "tometaro"' | sudo tee -a /etc/greetd/config.toml
 
-systemctl --user enable hyprpolkitagent
+sudo systemctl --user enable hyprpolkitagent
 
 sudo systemd-tmpfiles --create noctalia-greeter.conf
 sudo noctalia-greeter-apply-appearance --setup-system
@@ -80,7 +80,7 @@ sudo systemctl enable --now greetd
 
 sudo cp ./greetd/greeter.toml /var/lib/noctalia-greeter/greeter.toml
 
-systemctl set-default graphical.target
+sudo systemctl set-default graphical.target
 
 echo "Setup .bashrc"
 echo "" >> ~/.bashrc
