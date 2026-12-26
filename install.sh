@@ -15,8 +15,6 @@ pip uv
 echo "Installing Essencials" 
 sudo dnf install nautilus blueman nmtui bolt fprintd-pam gnome-keyring-pam gnome-themes-extra gvfs gvfs-smb imv kanshi lxqt-policykit mpv pavucontrol pinentry-gnome3 playerctl pulseaudio-utils system-config-printer wev xarchiver xdg-desktop-portal-gtk glib2-devel openvpn -y
 
-sudo dnf install gdm --setopt=install_weak_deps=False -y
-
 echo "Install Ghostty and Starship"
 # sudo dnf copr enable scottames/ghostty -y
 sudo dnf copr enable atim/starship -y
@@ -54,12 +52,13 @@ flatpak install flathub com.spotify.Client
 flatpak install flathub app.grayjay.Grayjay
 
 wget -c https://proton.me/download/PassDesktop/linux/x64/ProtonPass.rpm
-sudo dnf install ./ProtonPass.rpm -y
+sudo dnf install ./ProtonPass.rpm
 rm ProtonPass.rpm
 
 echo "Setup config files"
 stow hyprland/
 stow terminal/
+stow tools/
 
 echo "Setup Noctalia-greeter"
 sudo touch /etc/greetd/config.toml
