@@ -65,7 +65,7 @@ sudo mv /etc/greetd/config.toml /etc/greetd/config.toml.backup
 sudo touch /etc/greetd/config.toml
 
 echo "[terminal]" | sudo tee -a /etc/greetd/config.toml
-echo "[vt = 1]" | sudo tee -a /etc/greetd/config.toml
+echo "vt = 1" | sudo tee -a /etc/greetd/config.toml
 echo "" | sudo tee -a /etc/greetd/config.toml
 echo "[default_session]" | sudo tee -a /etc/greetd/config.toml
 echo 'command = "/usr/bin/noctalia-greeter-session"' | sudo tee -a /etc/greetd/config.toml
