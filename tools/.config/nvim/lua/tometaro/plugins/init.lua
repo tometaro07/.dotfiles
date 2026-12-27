@@ -1,6 +1,7 @@
 local plug = 'tometaro.plugins.'
 
 require(plug .. 'autopairs')
+require(plug .. 'oil')
 require(plug .. 'colours')
 require(plug .. 'completions')
 require(plug .. 'fugitive')
