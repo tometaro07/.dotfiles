@@ -7,13 +7,13 @@ echo "Installing Hyprland Packages"
 sudo dnf copr enable tofik/nwg-shell -y
 sudo dnf copr enable lionheartp/Hyprland -y
 
-sudo dnf install hyprland hyprpaper hypridle hyprlock hyprpolkitagent grim slurp wlsunset xdg-desktop-portal-wlr xorg-x11-server-Xwayland nwg-look hyprsunset wl-clipboard socat noctalia noctalia-greeter -y
+sudo dnf install hyprland hyprpaper hypridle hyprlock hyprpolkitagent hyprland-guiutils grim slurp wlsunset xdg-desktop-portal-wlr xorg-x11-server-Xwayland nwg-look hyprsunset wl-clipboard socat noctalia noctalia-greeter -y
 
 sudo dnf install pip python-devel portaudio-devel libsndfile-devel gtk3-devel gcc-c++ -y
 pip install uv
 
 echo "Installing Essencials" 
-sudo dnf install nautilus blueman nmtui bolt fprintd-pam gnome-keyring-pam gvfs gvfs-smb imv kanshi lxqt-policykit mpv pavucontrol pinentry-gnome3 playerctl pulseaudio-utils system-config-printer wev xarchiver xdg-desktop-portal-gtk glib2-devel openvpn -y
+sudo dnf install nautilus blueman nmtui bolt fprintd-pam gnome-keyring-pam gvfs gvfs-smb imv kanshi lxqt-policykit mpv pavucontrol pinentry-gnome3 playerctl pulseaudio-utils system-config-printer wev xarchiver xdg-desktop-portal-gtk glib2-devel openvpn pciutils -y
 
 echo "Install Ghostty and Starship"
 # sudo dnf copr enable scottames/ghostty -y
@@ -39,7 +39,7 @@ sudo rpm -i https://downloads.sourceforge.net/project/mscorefonts2/rpms/msttcore
 sudo dnf install shotwell gimp rawtherapee inkscape -y
 
 echo "Install Gaming"
-sudo dnf install steam lutris dkms joystick antimicrox
+sudo dnf install steam lutris dkms joystick antimicrox -y
 
 sudo git clone https://github.com/paroj/xpad.git /usr/src/xpad-0.4
 sudo dkms install -m xpad -v 0.4
@@ -47,9 +47,7 @@ sudo dkms install -m xpad -v 0.4
 echo "Install Others"
 sudo dnf install thunderbird discord -y
 
-flatpak install flathub app.zen_browser.zen
-flatpak install flathub com.spotify.Client
-flatpak install flathub app.grayjay.Grayjay
+flatpak install flathub app.zen_browser.zen com.spotify.Client app.grayjay.Grayjay -y
 
 wget -c https://proton.me/download/PassDesktop/linux/x64/ProtonPass.rpm
 sudo dnf install ./ProtonPass.rpm
@@ -60,7 +58,6 @@ stow hyprland/
 stow terminal/
 stow tools/
 
-touch before_setup.txt
 echo "Setup Noctalia-greeter"
 sudo mv /etc/greetd/config.toml /etc/greetd/config.toml.backup
 sudo touch /etc/greetd/config.toml
@@ -72,7 +69,6 @@ echo "[default_session]" | sudo tee -a /etc/greetd/config.toml
 echo 'command = "/usr/bin/noctalia-greeter-session"' | sudo tee -a /etc/greetd/config.toml
 echo 'user = "tometaro"' | sudo tee -a /etc/greetd/config.toml
 
-touch before_hyprpolkit.txt
 systemctl --user enable hyprpolkitagent
 
 sudo touch /etc/tmpfiles.d/noctalia-greeter.conf
@@ -81,12 +77,10 @@ echo 'd /var/lib/noctalia-greeter 0750 tometaro tometaro -' | sudo tee -a /etc/t
 sudo systemd-tmpfiles --create noctalia-greeter.conf
 sudo noctalia-greeter-apply-appearance --setup-system
 sudo env noctalia-greeter-apply-appearance --setup-system
-sudo systemctl enable --now greetd
+sudo systemctl enable greetd
 
 sudo cp ./greetd/greeter.toml /var/lib/noctalia-greeter/greeter.toml
 
-
-touch before_graphical.txt
 sudo systemctl set-default graphical.target
 
 echo "Setup .bashrc"
