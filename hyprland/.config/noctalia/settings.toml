@@ -263,7 +263,7 @@ media = false
 
 [shell]
 clipboard_enabled = false
-font_family = "JetBrainsMono NFP"
+font_family = "JetBrainsMono Nerd Font Propo"
 popup_shadows = false
 settings_window_translucent = true
 

@@ -2,8 +2,8 @@
 # Any customization should be done in ~/.gtkrc-2.0.mine instead.
 
 include "/home/tometaro/.gtkrc-2.0.mine"
-gtk-theme-name="adw-gtk3"
-gtk-icon-theme-name="kora"
+gtk-theme-name="adw-gtk3-dark"
+gtk-icon-theme-name="breeze-dark"
 gtk-font-name="JetBrainsMono Nerd Font Propo 11"
 gtk-cursor-theme-name="default"
 gtk-cursor-theme-size=24

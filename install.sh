@@ -4,10 +4,9 @@ echo "Installing Fedora groups"
 sudo dnf group install admin-tools base-graphical dial-up fonts hardware-support multimedia networkmanager-submodules printing standard development-tools -y
 
 echo "Installing Hyprland Packages"
-sudo dnf copr enable tofik/nwg-shell -y
 sudo dnf copr enable lionheartp/Hyprland -y
 
-sudo dnf install hyprland hyprpaper hypridle hyprlock hyprpolkitagent hyprland-guiutils grim slurp wlsunset xdg-desktop-portal-wlr xorg-x11-server-Xwayland nwg-look hyprsunset wl-clipboard socat noctalia noctalia-greeter -y
+sudo dnf install hyprland hyprpaper hypridle hyprlock hyprpolkitagent hyprland-guiutils grim slurp wlsunset xdg-desktop-portal-wlr xorg-x11-server-Xwayland hyprsunset wl-clipboard socat noctalia noctalia-greeter -y
 
 sudo dnf install pip python-devel portaudio-devel libsndfile-devel gtk3-devel gcc-c++ -y
 pip install uv
@@ -38,6 +37,7 @@ sudo rpm -i https://downloads.sourceforge.net/project/mscorefonts2/rpms/msttcore
 # Photo and Image related
 sudo dnf install shotwell gimp rawtherapee inkscape -y
 
+# Gaming and socials
 echo "Install Gaming"
 sudo dnf install steam lutris dkms joystick antimicrox -y
 
@@ -53,11 +53,29 @@ wget -c https://proton.me/download/PassDesktop/linux/x64/ProtonPass.rpm
 sudo dnf install ./ProtonPass.rpm
 rm ProtonPass.rpm
 
+# Setup configs
 echo "Setup config files"
 stow hyprland/
 stow terminal/
 stow tools/
 
+# Icons and fonts
+git clone https://github.com/bikass/kora.git /tmp/kora
+sudo cp -r /tmp/kora/kora* /usr/share/icons/
+sudo gtk-update-icon-cache /usr/share/icons/kora
+gsettings set org.gnome.desktop.interface icon-theme 'kora'
+
+sudo dnf install adw-gtk3-theme -y
+gsettings set org.gnome.desktop.interface gtk-theme 'adw-gtk3'
+gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'  # or 'prefer-light'
+
+sudo mkdir -p /usr/share/fonts/JetBrainsMonoNerd
+curl -fLo /tmp/JetBrainsMono.tar.xz https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.tar.xz
+sudo tar -xf /tmp/JetBrainsMono.tar.xz -C /usr/share/fonts/JetBrainsMonoNerd --no-same-owner
+sudo fc-cache -f
+gsettings set org.gnome.desktop.interface monospace-font-name 'JetBrainsMono Nerd Font Propo Regular 11'
+
+# Setup greeter
 echo "Setup Noctalia-greeter"
 sudo mv /etc/greetd/config.toml /etc/greetd/config.toml.backup
 sudo touch /etc/greetd/config.toml
@@ -83,6 +101,8 @@ sudo cp ./greetd/greeter.toml /var/lib/noctalia-greeter/greeter.toml
 
 sudo systemctl set-default graphical.target
 
+
+# Setup .bashrc
 echo "Setup .bashrc"
 echo "" >> ~/.bashrc
 echo "# Starship" >> ~/.bashrc
@@ -97,6 +117,9 @@ echo "# Set up fzf key bindings and fuzzy completion" >> ~/.bashrc
 echo 'eval "$(fzf --bash)"' >> ~/.bashrc
 echo "export FZF_COMPLETION_PATH_OPTS='--walker file,dir,follow,hidden'" >> ~/.bashrc
 echo "export FZF_COMPLETION_DIR_OPTS='--walker dir,follow,hidden'" >> ~/.bashrc
+
+
+# Install NVidia drivers
 
 echo "Install Nvidia Drivers"
 if [[ $(lspci -k | grep -EA3 'VGA|3D|Display' | grep 'NVIDIA') ]]; then
